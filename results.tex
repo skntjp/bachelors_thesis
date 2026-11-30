@@ -1,0 +1,92 @@
+\chapter{Results}
+\label{cha:results}
+
+\section{Frequency Response}
+\label{sec:frequency_response}
+
+The sanshin is generally held with the front skin facing the listener.
+We evaluated two directions: the front-side frontal direction as a representative listener position, and the back-side frontal direction for comparison.
+The observation points were placed 0.27~m from the membrane center in the normal direction, one on the front side and one on the back side.
+Because the simulation time is 1.00~s, the frequency resolution is $\Delta f = 1.00$~Hz.
+
+Figure~\ref{fig:freq_response} shows the frequency responses for each tension ratio at both observation points.
+For $r = 0.8$, strong peaks appeared at 436, 531, 1118, and 1793~Hz.
+For $r = 1.0$, strong peaks appeared at 441, 524, and 1053~Hz.
+For $r = 1.25$, strong peaks appeared at 436, 530, and 1002~Hz.
+
+For $r = 1.0$, the front and back sides showed similar distributions of frequency-response peaks.
+For $r = 0.8$ and $r = 1.25$, the peaks on the back side were weaker than those on the front side.
+
+\begin{figure}[t]
+  \centering
+  % \includegraphics[width=\linewidth]{figs/freq_response.pdf}
+  \caption{Frequency responses at the two observation points.}
+  \label{fig:freq_response}
+\end{figure}
+
+\section{Directivity}
+\label{sec:directivity}
+
+We defined the surfaces of a 0.64~m cube centered at the center of the body model.
+From this evaluation surface, the far-field directivity at each frequency peak was obtained by Kirchhoff surface integration.
+
+We compared the directivity at the peaks near 440, 530, and 1000~Hz.
+At the peak near 440~Hz, all tension ratios showed dipole radiation.
+At the peak near 530~Hz, all tension ratios showed monopole radiation.
+
+Figure~\ref{fig:balloon} shows the far-field balloon plots at the frequency peak near 1000~Hz for each tension ratio.
+At 1118~Hz for $r = 0.8$ and 1002~Hz for $r = 1.25$, the directivity showed strong radiation in the forward direction.
+At 1053~Hz for $r = 1.0$, the radiation was dipole-like.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/balloon.pdf}
+  \caption{Far-field balloon plots at the frequency peak near 1000~Hz.}
+  \label{fig:balloon}
+\end{figure}
+
+\section{Membrane Vibration}
+\label{sec:membrane_vibration}
+
+The discrete Fourier transform
+\begin{equation}
+  W_{ab}[l] = \sum_{n=0}^{N-1} w_{ab}[n] \, e^{-i 2\pi l n / N}
+  \label{eq:dft}
+\end{equation}
+was applied to all points on the membranes.
+Here, $w_{ab}[n]$ is the displacement at grid point $(a, b)$ on the membrane at time step $n$, and $W_{ab}[l]$ is its discrete Fourier transform.
+$l$ is the frequency-bin index, and $N$ is the total number of time steps.
+We retained only two bins: the bin $l_{0}$ closest to the frequency $f$ and the corresponding negative-frequency bin $N - l_{0}$.
+The inverse Fourier transform was then applied.
+The time-domain displacement of grid point $(a, b)$ at frequency $f_{0}$ is
+\begin{equation}
+  w_{ab}^{f_{0}}[n] = \frac{1}{N} \sum_{l=0}^{N-1} H[l] \, W_{ab}[l] \, e^{i 2\pi l n / N},
+  \label{eq:idft}
+\end{equation}
+where
+\begin{equation}
+  H[l] =
+  \begin{cases}
+    1 & l \in L, \\
+    0 & \text{otherwise},
+  \end{cases}
+  \quad L = \{ l_{0}, N - l_{0} \}.
+  \label{eq:filter}
+\end{equation}
+Here, $f_{0}$ is the frequency of bin $l_{0}$, and $w_{ab}^{f_{0}}[n]$ is the time-domain displacement of grid point $(a, b)$ at frequency $f_{0}$.
+
+We compared the vibration shapes at the peaks near 440, 530, and 1000~Hz.
+At the peak near 440~Hz, all tension ratios showed the in-phase $(1,1)$ mode.
+At the peak near 530~Hz, all tension ratios showed the antiphase $(1,1)$ mode.
+
+Figure~\ref{fig:membrane_shape} shows the vibration shapes at the frequency peak near 1000~Hz for each tension ratio.
+At 1118~Hz for $r = 0.8$ and 1002~Hz for $r = 1.25$, the front membrane had a relatively large amplitude.
+These vibration shapes were close to the $(0,2)$ mode of a circular membrane~\cite{rossing2000}.
+At 1053~Hz for $r = 1.0$, the in-phase $(1,3)$ mode appeared.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/membrane_vibration_shapes.pdf}
+  \caption{Vibration shapes of the membranes at the frequency peak near 1000~Hz.}
+  \label{fig:membrane_shape}
+\end{figure}

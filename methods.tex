@@ -1,0 +1,181 @@
+\chapter{Simulation Model}
+\label{cha:methods}
+
+\section{Membrane Model Formulation}
+\label{sec:membrane_model}
+
+The front and back skins are modeled as membranes under uniform tension.
+The wave equation for the front membrane is
+\begin{equation}
+  \sigma \frac{\partial^{2} w_{f}}{\partial t^{2}}
+  = T_{f} \nabla^{2} w_{f} - R \frac{\partial w_{f}}{\partial t} + \Delta p_{f} + q_{\mathrm{drv}}(x, y, t).
+  \label{eq:front_membrane}
+\end{equation}
+The wave equation for the back membrane is
+\begin{equation}
+  \sigma \frac{\partial^{2} w_{b}}{\partial t^{2}}
+  = T_{b} \nabla^{2} w_{b} - R \frac{\partial w_{b}}{\partial t} + \Delta p_{b}.
+  \label{eq:back_membrane}
+\end{equation}
+Here, $\nabla^{2}$ is the two-dimensional Laplacian with respect to $x$ and $y$, and $\sigma$ is the surface density of the membrane.
+$T_{f}$ and $T_{b}$ are the tensions per unit length of the front and back skins, and $R$ is the damping coefficient.
+$w_{f}$ and $w_{b}$ are the displacements of the front and back membranes, respectively.
+The source term $q_{\mathrm{drv}}(x, y, t)$ represents the force per unit area applied by the bridge to the front skin.
+It takes nonzero values only at the positions of the two bridge feet.
+
+For membrane--air coupling, the pressure difference across each membrane is applied to the membrane as an external force per unit area.
+The pressure differences are
+\begin{align}
+  \Delta p_{f} &= p_{\mathrm{front,ext}} - p_{\mathrm{front,cav}}, \label{eq:dp_front} \\
+  \Delta p_{b} &= p_{\mathrm{back,cav}} - p_{\mathrm{back,ext}}. \label{eq:dp_back}
+\end{align}
+The subscript $\mathrm{ext}$ denotes the sound pressure outside the body, and $\mathrm{cav}$ denotes that in the cavity inside the body.
+For these pressures, we used the values in the cells on both sides of each membrane.
+
+The membranes are assumed to be fixed to the frame of the body.
+We therefore applied the Dirichlet boundary condition $w = 0$.
+
+\section{Air Model Formulation}
+\label{sec:air_model}
+
+The air is assumed to be a homogeneous, stationary medium with no heat exchange with the surroundings.
+The wave equation is
+\begin{equation}
+  \nabla^{2} p - \frac{1}{c^{2}} \frac{\partial^{2} p}{\partial t^{2}} = 0,
+  \label{eq:air_wave}
+\end{equation}
+where $p$ is the sound pressure and $c$ is the speed of sound.
+
+For coupling with the membranes, the normal particle velocity of the air is set equal to the membrane velocity on the grid faces where the membranes are located:
+\begin{equation}
+  u_{z}\big|_{z = z_{f}} = \frac{\partial w_{f}}{\partial t}, \quad
+  u_{z}\big|_{z = z_{b}} = \frac{\partial w_{b}}{\partial t},
+  \label{eq:velocity_coupling}
+\end{equation}
+where $z_{f}$ and $z_{b}$ are the positions of the front and back skins.
+Through Eqs.~\eqref{eq:front_membrane}--\eqref{eq:dp_back} and \eqref{eq:velocity_coupling}, each membrane receives the pressure difference from the air, and the air receives the velocity from the membrane.
+The membranes and the air are thus coupled bidirectionally.
+
+\section{Overview of the FDTD Model}
+\label{sec:fdtd_model}
+
+The model consists of a wooden frame, the front membrane, the back membrane, the air, and the \textit{shin}.
+Part of the sanshin neck passes through the body, and this part is called the \textit{shin}.
+Figure~\ref{fig:model} shows the model.
+The \textit{shin} is a rectangular prism that passes through the center of the body along the neck direction.
+It has a 30~mm gap from each of the front and back membranes.
+To isolate the effect of each factor, the frame and the \textit{shin} are treated as rigid bodies.
+The normal particle velocity is set to zero on their surfaces.
+Based on the positions of the feet of an actual bridge, two excitation points were placed at $\pm 8$~mm in the $x$ direction and 32~mm in the $-y$ direction from the center of the front membrane.
+To approximate free space, a sponge layer was placed in the outer 50 cells of the computational domain.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/model_3d.pdf}
+  \caption{Sanshin body model used in this study.}
+  \label{fig:model}
+\end{figure}
+
+Table~\ref{tab:sim_params} lists the main simulation parameters.
+The time step $\Delta t$ was determined from the CFL condition
+\begin{equation}
+  \Delta t = \eta \frac{\Delta h}{c_{\mathrm{air}} \sqrt{3}}, \quad 0 < \eta < 1,
+  \label{eq:cfl}
+\end{equation}
+with the Courant number $\eta = 0.85$.
+
+\begin{table}[b]
+  \centering
+  \caption{Main simulation parameters.}
+  \label{tab:sim_params}
+  \begin{tabular}{ll}
+    \toprule
+    Parameter & Value \\
+    \midrule
+    Computational domain & 500 cells $\times$ 500 cells $\times$ 500 cells \\
+    Spatial step & $\Delta h = 2$~mm \\
+    Time step & $\Delta t = 2.862~\mu\mathrm{s}$ \\
+    Courant number & $\eta = 0.85$ \\
+    Simulation time & 1.00~s \\
+    Sponge layer & 50 cells \\
+    Membrane size & 202~mm $\times$ 202~mm \\
+    Membrane thickness & 0.6~mm \\
+    Membrane density & $\rho_{\mathrm{mem}} = 1150~\mathrm{kg/m^{3}}$ \\
+    Membrane damping coefficient & $R = 10~\mathrm{Pa \cdot s/m}$ \\
+    Body depth & 0.10~m \\
+    \textit{Shin} cross-section & 50~mm ($x$) $\times$ 40~mm ($z$) \\
+    Air density & $\rho_{\mathrm{air}} = 1.205~\mathrm{kg/m^{3}}$ \\
+    Speed of sound & $c_{\mathrm{air}} = 343$~m/s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Space was discretized by a cubic grid with spacing $\Delta h$.
+The sound pressure and particle velocity were arranged on a staggered grid.
+Their second-order derivatives were approximated by central differences.
+The two quantities were updated alternately with a half-step offset.
+Taking the $x$ component as an example, Eqs.~\eqref{eq:front_membrane}--\eqref{eq:velocity_coupling} give the update equations
+\begin{align}
+  u_{x,i+1/2,j,k}^{n+1/2} &= u_{x,i+1/2,j,k}^{n-1/2}
+  - \frac{\Delta t}{\rho_{0} \Delta h} \left( p_{i+1,j,k}^{n} - p_{i,j,k}^{n} \right),
+  \label{eq:update_u} \\
+  p_{i,j,k}^{n+1} &= p_{i,j,k}^{n} - \frac{\rho_{0} c^{2} \Delta t}{\Delta h}
+  \bigl( u_{x,i+1/2,j,k}^{n+1/2} - u_{x,i-1/2,j,k}^{n+1/2} \notag \\
+  &\qquad + u_{y,i,j+1/2,k}^{n+1/2} - u_{y,i,j-1/2,k}^{n+1/2}
+  + u_{z,i,j,k+1/2}^{n+1/2} - u_{z,i,j,k-1/2}^{n+1/2} \bigr),
+  \label{eq:update_p}
+\end{align}
+where the subscripts $i$, $j$, and $k$ are the grid indices, $n$ is the time-step index, and $\Delta t$ is the time step.
+
+The tension ratio was varied as listed in Table~\ref{tab:tension}.
+We define $r$ as the ratio of the back membrane tension to the front membrane tension.
+For the sanshin, \textit{nibu-sagari}, in which the back skin tension is 20\% lower than the front skin tension, is known to produce a good sound~\cite{minami_sanshin}.
+Taking $r = 0.8$ as the reference, we used tension pairs that keep the geometric mean $T_{g}$ of the front and back tensions constant:
+\begin{equation}
+  T_{g} = \sqrt{15000 \times 12000} \approx 13{,}416~\mathrm{N/m}.
+  \label{eq:geometric_mean}
+\end{equation}
+
+\begin{table}[b]
+  \centering
+  \caption{Tension ratios and tensions of the front and back skins.}
+  \label{tab:tension}
+  \begin{tabular}{ccc}
+    \toprule
+    $r = T_{b}/T_{f}$ & $T_{f}$ [N/m] & $T_{b}$ [N/m] \\
+    \midrule
+    0.8  & 15000.0 & 12000.0 \\
+    1.0  & 13416.4 & 13416.4 \\
+    1.25 & 12000.0 & 15000.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The input was the impulse waveform
+\begin{equation}
+  s(\tau) = \frac{\sin(2\pi f_{H} \tau) - \sin(2\pi f_{L} \tau)}{\pi \tau} \, w_{\mathrm{Hann}}(\tau),
+  \label{eq:input}
+\end{equation}
+normalized by its maximum value.
+Here, $\tau = t - t_{0}$, $f_{H} = 2000$~Hz, $f_{L} = 150$~Hz, and $w_{\mathrm{Hann}}(\tau)$ is the Hann window.
+The waveform was applied at the excitation points as a force acting on one cell.
+Figures~\ref{fig:input_waveform} and \ref{fig:input_spectrum} show the time waveform and the frequency spectrum of Eq.~\eqref{eq:input}, respectively.
+In Fig.~\ref{fig:input_waveform}, normalization refers to division by the maximum value.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/impulse_input_waveform.pdf}
+  \caption{Time waveform of the input impulse.}
+  \label{fig:input_waveform}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figs/impulse_input_spectrum.pdf}
+  \caption{Frequency spectrum of the input impulse.}
+  \label{fig:input_spectrum}
+\end{figure}
+
+In this study, we compared the frequency responses from 300 to 2000~Hz.
+We also compared the vibration shapes and directivity at their peaks.
+Figure~\ref{fig:input_spectrum} confirms that the input waveform sufficiently covers the evaluation band.

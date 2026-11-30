@@ -1,0 +1,65 @@
+\documentclass[11pt,oneside]{book}
+\input{preamble}
+
+\year{2026}
+
+\grade{B4}
+
+\title{
+Effect of the Tension Ratio between the Front and Back Skins on the Directivity of the Sanshin: A Simulation Study
+}
+\subtitle{
+}
+
+\date{Submitted on January XX, 2027}
+
+\teacher{
+Yoshito TOBE
+}
+
+% 学籍番号，氏名（いずれも全角）
+\author{15823049 Sota SHINOHARA}
+\begin{document}
+
+% タイトルページの出力
+\maketitle
+
+\large
+\setcounter{page}{0}
+
+% 前置き部分（目次部分）の出力
+\frontmatter
+\pagestyle{plain}
+
+\input{abstract}
+
+%目次の出力
+\tableofcontents
+
+% 図目次を出力する場合，次の行を有効にする（コンパイルは2回すること） 
+%\listoffigures
+
+% 表目次を出力する場合，次の行を有効にする（コンパイルは2回すること）
+%\listoftables
+
+\clearpage
+
+%本文の始まり
+\mainmatter 
+
+\input{introduction}
+\input{related_work}
+\input{methods}
+\input{results}
+\input{discussion}
+\input{conclusion}
+\input{acknowledgment}
+
+
+\newpage
+\bibliographystyle{it_thesis}
+\bibliography{ref}
+
+%\input{q_and_a}
+
+\end{document}

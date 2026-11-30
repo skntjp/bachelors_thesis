@@ -1,0 +1,34 @@
+\chapter{Related Work}
+\label{cha:related_work}
+This chapter reviews studies on the acoustic characteristics of the sanshin and of instruments with similar structures. It also compares wave simulation methods and clarifies the position of this study.
+
+\section{Acoustic Characteristics of The Sanshin and of Instruments with Similar Structures}
+Various studies have been conducted on the acoustic characteristics of the sanshin~\cite{yamada2022asj,itoh2026apsipa,aguni2001,nishimiya2021asj,nishimiya2022wood,nishimiya2020vis}. Using the FDTD method, Itoh et al.~\cite{itoh2026apsipa} showed that the tension of the membranes stretched over the sanshin body affects the spectrum and directivity of the radiated sound. In all tension pairs they compared, the back membrane tension was 0.8 times the front membrane tension. Therefore, how the acoustic characteristics of the sanshin body change with the tension ratio has not been investigated. Meanwhile, the snare drum is a representative instrument with membranes stretched over both sides of its body. Richardson et al.~\cite{richardson2012} showed that the tension ratio between the two membranes changes the frequency ratio of the $(0,1)$ and $(1,1)$ modes. These previous studies focused on frequency characteristics, and directivity has not yet been sufficiently investigated. Directivity is one of the important factors affecting the timbre perceived by listeners. In this study, we evaluated the frequency response and the directivity at its peaks.
+
+\section{Comparison of Wave Simulation Methods}
+As representative wave simulation methods, we compare the finite-difference time-domain (FDTD) method, the finite element method (FEM), the boundary element method (BEM), and the pseudo-spectral time-domain (PSTD) method. Table~\ref{tab:methods_comparison} compares these methods in terms of analytical flexibility and computational speed. In this study, we adopted the FDTD method for its analytical flexibility and computational speed.
+
+\begin{table}[b]
+  \centering
+  \caption{Qualitative comparison of wave simulation methods.}
+  \label{tab:methods_comparison}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Analytical flexibility & Computational speed \\
+    \midrule
+    FDTD (GPU) & Medium & High   \\
+    FEM        & High   & Low    \\
+    BEM        & Low    & High   \\
+    PSTD       & Medium & Medium \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The FDTD method directly discretizes the wave equation and solves it with an explicit scheme. It reproduces wave phenomena such as reflection, diffraction, and interference as a time evolution. The FDTD method has long been used in musical acoustics. It is expected to enable evaluation through visualization of the sound pressure distribution over the entire space~\cite{chaigne1994}. Because the update at each grid point is independent, the method is easy to parallelize, and substantial acceleration using GPUs has been proposed~\cite{tian2026ultrawave}. In this study, we performed FDTD simulations on a GPU to improve computational efficiency.
+
+The FEM divides the analysis domain into finite elements and solves the problem with an implicit scheme. It can accurately handle complex geometries and boundary conditions, but its computational cost is relatively high. Mohapatra et al.~\cite{mohapatra2022} reported that, for simple geometries such as circles and squares, the FDTD method achieves accuracy comparable to that of the FEM. For regular geometries, the FDTD method can maintain comparable accuracy while requiring fewer computational resources and less computation time.
+
+The BEM discretizes only the boundaries of the analysis domain. It therefore requires less input data and shorter computation time. However, because the BEM is restricted to boundary elements, it is unsuitable for this analysis, which involves visualizing the membrane shape and placing observation points within a finite space.
+
+The PSTD method solves Maxwell's equations using the fast Fourier transform (FFT) and has also been applied to acoustic wave simulations~\cite{liu1997pstd}. A major PSTD-based simulator is k-Wave~\cite{treeby2010kwave}. UltraWave, an FDTD-based simulator~\cite{tian2026ultrawave}, has been reported to achieve accuracy comparable to that of k-Wave while reducing the execution time from 8 hours to 20 minutes. For these reasons, the FDTD method is considered efficient for this analysis.
+
